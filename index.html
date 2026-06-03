@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffd6e8">
+<title>自律麼 · 星星樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Candy palette - bright but not eye-burning */
+    --bg-1: #fff5fa;
+    --bg-2: #f4f0ff;
+    --bg-3: #fff9e6;
+
+    --pink: #ff6fa8;
+    --pink-soft: #ffd6e8;
+    --pink-glow: #ffb3d4;
+
+    --purple: #a87bff;
+    --purple-soft: #e4d6ff;
+
+    --mint: #5dd6b8;
+    --mint-soft: #c5f0e3;
+
+    --sky: #6bbfff;
+    --sky-soft: #d2ecff;
+
+    --sunny: #ffc94a;
+    --sunny-soft: #fff0c2;
+
+    --coral: #ff8a6b;
+
+    --ink: #4a3960;
+    --ink-soft: #7a6a90;
+    --ink-faded: #b0a3c4;
+
+    --shadow: 0 4px 16px rgba(168, 123, 255, 0.18);
+    --shadow-pink: 0 6px 20px rgba(255, 111, 168, 0.28);
+
+    --display: "Fredoka", "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    --chinese: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    --sans: "Noto Sans TC", "Fredoka", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--chinese);
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 600px 400px at 15% 5%, rgba(255, 182, 212, 0.55), transparent 70%),
+      radial-gradient(ellipse 500px 400px at 90% 15%, rgba(213, 196, 255, 0.5), transparent 70%),
+      radial-gradient(ellipse 700px 500px at 50% 100%, rgba(255, 232, 184, 0.4), transparent 70%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: 96px;
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* floating decorative blobs */
+  body::before {
+    content: ""; position: fixed; pointer-events: none;
+    top: 80px; right: -30px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, var(--pink-glow) 0%, transparent 65%);
+    opacity: 0.5;
+    animation: blob 18s ease-in-out infinite;
+    z-index: -1;
+  }
+  body::after {
+    content: ""; position: fixed; pointer-events: none;
+    bottom: 200px; left: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, var(--purple-soft) 0%, transparent 65%);
+    opacity: 0.6;
+    animation: blob 22s ease-in-out infinite reverse;
+    z-index: -1;
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.1); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  /* ────────────── HEADER ────────────── */
+  header {
+    padding: 18px 22px 14px;
+    position: sticky; top: 0;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(255, 245, 250, 0.95) 60%, rgba(255, 245, 250, 0.7) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: var(--shadow-pink);
+    transform: rotate(-6deg);
+    position: relative;
+  }
+  .brand-icon::after {
+    content: "✨";
+    position: absolute;
+    top: -8px; right: -8px;
+    font-size: 16px;
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(20deg); opacity: 0.7; }
+  }
+  .brand-name {
+    font-family: var(--chinese);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+  .brand-sub {
+    font-family: var(--display);
+    font-size: 10px;
+    color: var(--ink-faded);
+    letter-spacing: 4px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .header-streak {
+    display: flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--sunny) 0%, var(--coral) 100%);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(255, 138, 107, 0.35);
+    letter-spacing: 0.5px;
+  }
+  .header-streak .flame {
+    font-size: 16px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+  }
+
+  main { padding: 6px 18px 20px; }
+  .view { display: none; animation: viewFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .view.active { display: block; }
+  @keyframes viewFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ────────────── STAR HERO ────────────── */
+  .star-hero {
+    background: linear-gradient(135deg, #fff 0%, var(--pink-soft) 100%);
+    border-radius: 28px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-pink);
+    border: 3px solid #fff;
+  }
+  .star-hero::before {
+    content: "⭐"; position: absolute;
+    top: -10px; right: -10px;
+    font-size: 90px;
+    opacity: 0.18;
+    transform: rotate(15deg);
+  }
+  .star-hero-label {
+    font-family: var(--chinese);
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .star-hero-row {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .star-hero-value {
+    font-family: var(--display);
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--pink);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .star-hero-emoji {
+    font-size: 32px;
+    line-height: 1;
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .star-hero-unit {
+    font-family: var(--chinese);
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 700;
+    margin-left: 2px;
+  }
+  .star-hero-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: var(--chinese);
+  }
+
+  /* ────────────── TREASURE BOX ────────────── */
+  .treasure {
+    background: linear-gradient(135deg, var(--purple-soft) 0%, var(--sky-soft) 100%);
+    border-radius: 24px;
+    padding: 18px 20px 20px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: var(--shadow);
+  }
+  .treasure::before {
+    content: ""; position: absolute;
+    top: -20px; right: -20px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(255, 201, 74, 0.3) 0%, transparent 70%);
+  }
+  .treasure-top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .treasure-icon {
+    font-size: 28px;
+    animation: bounce 3s ease-in-out infinite;
+  }
+  .treasure-title {
+    font-family: var(--chinese);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+  .treasure-target {
+    margin-left: auto;
+    font-family: var(--display);
+    font-size: 14px;
+    color: var(--purple);
+    font-weight: 600;
+  }
+  .treasure-bar-wrap {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(74, 57, 96, 0.08);
+  }
+  .treasure-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sunny) 0%, var(--coral) 50%, var(--pink) 100%);
+    border-radius: 999px;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 12px rgba(255, 201, 74, 0.5);
+    position: relative;
+    width: 0%;
+  }
+  .treasure-bar::after {
+    content: ""; position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 18px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+    border-radius: 999px;
+  }
+  .treasure-reward {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: var(--chinese);
+    line-height: 1.4;
+  }
+  .treasure-reward .lbl { color: var(--purple); font-weight: 700; }
+  .treasure-edit {
+    background: none; border: none;
+    color: var(--purple);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--chinese);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--purple-soft);
+    text-underline-offset: 4px;
+    padding: 0;
+  }
+
+  /* ────────────── SECTIONS ────────────── */
+  .section-title {
+    margin: 22px 0 12px;
+    padding: 0 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-title .ch {
+    font-family: var(--chinese);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .ch .dot {
+    width: 8px; height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--pink-soft);
+  }
+  .section-title .ch.daily .dot { background: var(--pink); box-shadow: 0 0 0 4px var(--pink-soft); }
+  .section-title .ch.adhoc .dot { background: var(--mint); box-shadow: 0 0 0 4px var(--mint-soft); }
+  .section-title .ch.data .dot { background: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft); }
+  .section-title .right {
+    font-family: var(--display);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(168, 123, 255, 0.1);
+  }
+  .section-title:first-child { margin-top: 4px; }
+
+  /* ────────────── TASK ROW ────────────── */
+  .task {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+    box-shadow: 0 2px 10px rgba(168, 123, 255, 0.08);
+  }
+  .task:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(168, 123, 255, 0.15); }
+
+  /* The big tappable check button */
+  .task .check {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2.5px solid var(--pink-glow);
+    background: #fff;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s, border-color 0.25s;
+    position: relative;
+    font-size: 0;
+  }
+  .task .check:active { transform: scale(0.85); }
+  .task .check::before {
+    content: "";
+    width: 16px; height: 16px;
+    background: var(--pink-soft);
+    border-radius: 50%;
+    transition: transform 0.3s, background 0.25s;
+    opacity: 0.6;
+  }
+  .task .check.done {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(255, 111, 168, 0.45);
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .task .check.done::before {
+    content: "✓";
+    background: transparent;
+    width: auto; height: auto;
+    border-radius: 0;
+    opacity: 1;
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    font-family: var(--sans);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .task .name {
+    flex: 1;
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color 0.3s;
+    font-family: var(--chinese);
+  }
+  .task .name.done {
+    color: var(--ink-faded);
+    text-decoration: line-through;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 2px;
+  }
+
+  .task .weight {
+    display: flex; align-items: center; gap: 2px;
+    font-family: var(--display);
+    color: var(--sunny);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, var(--sunny-soft) 0%, #fff5e0 100%);
+    border-radius: 12px;
+    line-height: 1;
+    min-width: 56px;
+    justify-content: center;
+  }
+  .task .weight::before {
+    content: "⭐";
+    font-size: 14px;
+  }
+
+  .task .del {
+    background: var(--bg-2);
+    border: none;
+    color: var(--ink-faded);
+    font-size: 18px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .task .del:hover { background: var(--pink-soft); color: var(--pink); transform: scale(1.1); }
+
+  /* Burst animation overlay when checking */
+  .burst {
+    position: absolute; pointer-events: none;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    z-index: 100;
+  }
+
+  /* ────────────── FORMS ────────────── */
+  .form-row {
+    display: flex; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .form-row input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 16px;
+    border: 2px solid var(--pink-soft);
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--chinese);
+    outline: none;
+    border-radius: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-row input::placeholder {
+    color: var(--ink-faded);
+    font-family: var(--chinese);
+  }
+  .form-row input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px var(--pink-soft);
+  }
+  .form-row input.weight-input {
+    flex: 0 0 70px;
+    text-align: center;
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--sunny);
+    font-weight: 700;
+  }
+
+  button.primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    color: #fff;
+    cursor: pointer;
+    font-family: var(--chinese);
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-top: 4px;
+    box-shadow: 0 6px 18px rgba(255, 111, 168, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  button.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255, 111, 168, 0.45); }
+  button.primary:active { transform: translateY(0); }
+
+  button.secondary {
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+    border: 2px dashed var(--purple-soft);
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--purple);
+    cursor: pointer;
+    font-family: var(--chinese);
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-top: 4px;
+    border-radius: 16px;
+    transition: all 0.2s;
+  }
+  button.secondary:hover {
+    border-style: solid;
+    background: #fff;
+  }
+
+  /* ────────────── STATS ────────────── */
+  .stat-row {
+    display: flex; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .stat-row .stat-card { flex: 1; margin-bottom: 0; }
+
+  .stat-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(168, 123, 255, 0.1);
+    border: 3px solid #fff;
+  }
+  .stat-card.gradient-pink {
+    background: linear-gradient(135deg, #fff 0%, var(--pink-soft) 100%);
+  }
+  .stat-card.gradient-sunny {
+    background: linear-gradient(135deg, #fff 0%, var(--sunny-soft) 100%);
+  }
+  .stat-card.gradient-mint {
+    background: linear-gradient(135deg, #fff 0%, var(--mint-soft) 100%);
+  }
+  .stat-card.gradient-sky {
+    background: linear-gradient(135deg, #fff 0%, var(--sky-soft) 100%);
+  }
+
+  .stat-label {
+    font-family: var(--chinese);
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .stat-value {
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .stat-value .unit {
+    font-family: var(--chinese);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-left: 4px;
+    letter-spacing: 1px;
+  }
+  .stat-sub {
+    font-family: var(--chinese);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Calendar heatmap */
+  .calendar {
+    background: #fff;
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(168, 123, 255, 0.1);
+    border: 3px solid #fff;
+  }
+  .calendar-title {
+    font-family: var(--chinese);
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+  }
+  .cal-cell {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: #f0ebfb;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .cal-cell.today {
+    box-shadow: 0 0 0 2px var(--pink);
+  }
+  .cal-cell.lv1 { background: var(--mint-soft); }
+  .cal-cell.lv2 { background: var(--mint); }
+  .cal-cell.lv3 { background: var(--sunny); }
+  .cal-cell.lv4 { background: var(--pink); }
+  .calendar-legend {
+    display: flex; align-items: center; gap: 4px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--ink-faded);
+    font-family: var(--chinese);
+  }
+  .calendar-legend .swatch {
+    width: 10px; height: 10px; border-radius: 3px;
+  }
+
+  /* Adult section (hidden detail) */
+  .adult-toggle {
+    margin-top: 22px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--ink-faded);
+    font-family: var(--chinese);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 12px;
+    letter-spacing: 2px;
+  }
+  .adult-toggle::before { content: "▾ "; }
+  .adult-toggle.open::before { content: "▴ "; }
+  .adult-section {
+    display: none;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px dashed var(--ink-faded);
+  }
+  .adult-section.open { display: block; }
+  .adult-section .label {
+    font-size: 12px;
+    color: var(--ink-faded);
+    margin-bottom: 8px;
+    font-family: var(--chinese);
+    letter-spacing: 1px;
+  }
+  .adult-section .pct-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(176, 163, 196, 0.2);
+  }
+  .adult-section .pct-row:last-child { border-bottom: none; }
+  .adult-section .pct-row .name {
+    font-family: var(--chinese);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .adult-section .pct-row .val {
+    font-family: var(--display);
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ────────────── EMPTY STATE ────────────── */
+  .empty {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 28px 20px;
+    font-size: 14px;
+    font-family: var(--chinese);
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px dashed var(--pink-soft);
+    border-radius: 20px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+  .empty .big {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .empty .small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-faded);
+    margin-top: 4px;
+  }
+
+  /* ────────────── BOTTOM NAV ────────────── */
+  nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 111, 168, 0.1);
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 10;
+    box-shadow: 0 -4px 20px rgba(168, 123, 255, 0.08);
+  }
+  nav .inner {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  nav button {
+    flex: 1;
+    padding: 12px 0 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--ink-faded);
+    transition: color 0.3s;
+    position: relative;
+    font-family: var(--chinese);
+  }
+  nav button .icon {
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: grayscale(70%);
+    opacity: 0.6;
+  }
+  nav button .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+  }
+  nav button.active {
+    color: var(--pink);
+  }
+  nav button.active .icon {
+    transform: translateY(-2px) scale(1.15);
+    filter: none;
+    opacity: 1;
+  }
+  nav button.active .label { font-weight: 700; }
+  nav button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 20px; height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    transform: translateX(-50%);
+    border-radius: 3px;
+    animation: navPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes navPop {
+    from { width: 0; opacity: 0; }
+    to { width: 20px; opacity: 1; }
+  }
+
+  /* ────────────── Confetti / celebration ────────────── */
+  .confetti {
+    position: fixed; pointer-events: none;
+    width: 10px; height: 10px;
+    z-index: 9999;
+    border-radius: 2px;
+  }
+
+  /* ────────────── SETTINGS list (no checkbox) ────────────── */
+  #settings-list .task .name {
+    flex: 1;
+  }
+  #reset-btn {
+    color: var(--coral);
+    border-color: rgba(255, 138, 107, 0.3);
+  }
+  #reset-btn:hover {
+    background: var(--coral);
+    color: #fff;
+    border-color: var(--coral);
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">自</div>
+      <div>
+        <div class="brand-name">自律麼</div>
+        <div class="brand-sub">STAR LAND</div>
+      </div>
+    </div>
+    <div class="header-streak" id="header-streak">
+      <span class="flame">🔥</span><span id="streak-days">0</span><span style="font-family:var(--chinese);font-size:12px;margin-left:2px;">天</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="view-today" class="view active">
+      <div class="star-hero">
+        <div class="star-hero-label">今天得到</div>
+        <div class="star-hero-row">
+          <span class="star-hero-emoji">⭐</span>
+          <span class="star-hero-value" id="today-stars">0</span>
+          <span class="star-hero-unit">顆星星</span>
+        </div>
+        <div class="star-hero-sub" id="today-sub">今天還沒開始打卡喔～</div>
+      </div>
+
+      <div class="treasure">
+        <div class="treasure-top">
+          <span class="treasure-icon">🎁</span>
+          <span class="treasure-title">我家寶藏箱</span>
+          <span class="treasure-target" id="treasure-progress">0 / 100</span>
+        </div>
+        <div class="treasure-bar-wrap"><div class="treasure-bar" id="treasure-bar"></div></div>
+        <div class="treasure-reward">
+          <span class="lbl">獎勵：</span><span id="treasure-reward-text">尚未設定獎勵</span>
+          <button class="treasure-edit" id="treasure-edit-btn">編輯</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span class="ch daily"><span class="dot"></span>每日任務</span>
+        <span class="right" id="daily-summary">—</span>
+      </div>
+      <div id="daily-list"></div>
+
+      <div class="section-title">
+        <span class="ch adhoc"><span class="dot"></span>今天加碼</span>
+      </div>
+      <div id="adhoc-list"></div>
+      <div class="form-row">
+        <input type="text" id="adhoc-name" placeholder="加個小任務～" maxlength="40">
+        <input type="number" id="adhoc-weight" class="weight-input" min="1" max="99" value="1">
+      </div>
+      <button class="secondary" id="add-adhoc-btn">＋ 加入今天</button>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="section-title">
+        <span class="ch daily"><span class="dot"></span>每日任務</span>
+        <span class="right" id="settings-summary">—</span>
+      </div>
+      <div id="settings-list"></div>
+      <div class="form-row">
+        <input type="text" id="new-task-name" placeholder="例如：練鋼琴 20 分鐘" maxlength="40">
+        <input type="number" id="new-task-weight" class="weight-input" min="1" max="99" value="1">
+      </div>
+      <button class="primary" id="add-daily-btn">✨ 新增任務</button>
+
+      <div class="section-title">
+        <span class="ch data"><span class="dot"></span>寶藏箱</span>
+      </div>
+      <div class="treasure" style="margin-bottom: 16px;">
+        <div class="treasure-top">
+          <span class="treasure-icon">🎁</span>
+          <span class="treasure-title">目標 & 獎勵</span>
+        </div>
+        <div class="form-row" style="margin-bottom: 8px;">
+          <input type="number" id="treasure-target-input" min="1" max="9999" placeholder="目標星星數">
+        </div>
+        <div class="form-row">
+          <input type="text" id="treasure-reward-input" maxlength="60" placeholder="獎勵：例如全家去吃壽司">
+        </div>
+        <button class="primary" id="treasure-save-btn" style="margin-top:8px;">💾 儲存目標</button>
+      </div>
+
+      <div class="section-title">
+        <span class="ch data"><span class="dot"></span>資料</span>
+      </div>
+      <button class="secondary" id="reset-btn">清除所有資料</button>
+    </section>
+
+    <section id="view-stats" class="view">
+      <div class="stat-row">
+        <div class="stat-card gradient-pink">
+          <div class="stat-label">⭐ 總星星</div>
+          <div class="stat-value" id="stat-total-stars">0<span class="unit">顆</span></div>
+        </div>
+        <div class="stat-card gradient-sunny">
+          <div class="stat-label">🔥 最長連續</div>
+          <div class="stat-value" id="stat-best-streak">0<span class="unit">天</span></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card gradient-mint">
+          <div class="stat-label">📅 七天打卡</div>
+          <div class="stat-value" id="stat-7d-days">0<span class="unit">天</span></div>
+          <div class="stat-sub" id="stat-7d-sub">最近七天有幾天有打卡</div>
+        </div>
+        <div class="stat-card gradient-sky">
+          <div class="stat-label">🌟 七天星星</div>
+          <div class="stat-value" id="stat-7d-stars">0<span class="unit">顆</span></div>
+          <div class="stat-sub">最近七天總共得到</div>
+        </div>
+      </div>
+
+      <div class="calendar">
+        <div class="calendar-title">📆 最近 45 天足跡</div>
+        <div class="calendar-grid" id="cal-grid"></div>
+        <div class="calendar-legend">
+          <span>少</span>
+          <span class="swatch" style="background:#f0ebfb"></span>
+          <span class="swatch" style="background:var(--mint-soft)"></span>
+          <span class="swatch" style="background:var(--mint)"></span>
+          <span class="swatch" style="background:var(--sunny)"></span>
+          <span class="swatch" style="background:var(--pink)"></span>
+          <span>多</span>
+        </div>
+      </div>
+
+      <button class="adult-toggle" id="adult-toggle">給爸媽看的數字</button>
+      <div class="adult-section" id="adult-section">
+        <div class="label">完成率（給大人參考用）</div>
+        <div class="pct-row"><span class="name">今天</span><span class="val" id="pct-1d">—</span></div>
+        <div class="pct-row"><span class="name">7 天平均</span><span class="val" id="pct-7d">—</span></div>
+        <div class="pct-row"><span class="name">30 天平均</span><span class="val" id="pct-30d">—</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav><div class="inner">
+    <button class="active" data-view="today">
+      <span class="icon">🌸</span>
+      <span class="label">今天</span>
+    </button>
+    <button data-view="settings">
+      <span class="icon">⚙️</span>
+      <span class="label">設定</span>
+    </button>
+    <button data-view="stats">
+      <span class="icon">📊</span>
+      <span class="label">統計</span>
+    </button>
+  </div></nav>
+
+<script>
+'use strict';
+const STORAGE_KEY = 'zilumo-v1';
+const DEFAULT_TREASURE = { target: 100, reward: '' };
+
+function dateKey(offset = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - offset);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { dailyTasks: [], history: {}, treasure: { ...DEFAULT_TREASURE } };
+    const parsed = JSON.parse(raw);
+    return {
+      dailyTasks: parsed.dailyTasks || [],
+      history: parsed.history || {},
+      treasure: parsed.treasure || { ...DEFAULT_TREASURE }
+    };
+  } catch {
+    return { dailyTasks: [], history: {}, treasure: { ...DEFAULT_TREASURE } };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function syncTodaySnapshot() {
+  const k = dateKey(0);
+  if (!state.history[k]) {
+    state.history[k] = {
+      tasks: state.dailyTasks.map(t => ({ id: t.id, name: t.name, weight: t.weight, done: false, type: 'daily' }))
+    };
+    return;
+  }
+  const today = state.history[k];
+  const dailyIds = new Set(state.dailyTasks.map(t => t.id));
+  today.tasks = today.tasks.filter(t => t.type !== 'daily' || dailyIds.has(t.id));
+  for (const dt of state.dailyTasks) {
+    const existing = today.tasks.find(t => t.type === 'daily' && t.id === dt.id);
+    if (existing) {
+      existing.name = dt.name;
+      existing.weight = dt.weight;
+    } else {
+      today.tasks.push({ id: dt.id, name: dt.name, weight: dt.weight, done: false, type: 'daily' });
+    }
+  }
+}
+
+function dayStars(day) {
+  if (!day) return 0;
+  return day.tasks.filter(t => t.done).reduce((s, t) => s + t.weight, 0);
+}
+
+function dayScore(day) {
+  if (!day || day.tasks.length === 0) return null;
+  const total = day.tasks.reduce((s, t) => s + t.weight, 0);
+  if (total === 0) return null;
+  const done = day.tasks.filter(t => t.done).reduce((s, t) => s + t.weight, 0);
+  return (done / total) * 100;
+}
+
+function totalStars() {
+  return Object.values(state.history).reduce((s, day) => s + dayStars(day), 0);
+}
+
+function calcStreak() {
+  /* current streak: count consecutive days back from today where at least one task was checked */
+  let streak = 0;
+  for (let i = 0; i < 9999; i++) {
+    const day = state.history[dateKey(i)];
+    if (day && dayStars(day) > 0) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function calcBestStreak() {
+  const days = Object.keys(state.history).sort();
+  let best = 0, cur = 0, prev = null;
+  for (const k of days) {
+    if (dayStars(state.history[k]) === 0) { cur = 0; prev = k; continue; }
+    if (prev === null) { cur = 1; }
+    else {
+      const d1 = new Date(prev), d2 = new Date(k);
+      const diff = Math.round((d2 - d1) / 86400000);
+      cur = diff === 1 ? cur + 1 : 1;
+    }
+    if (cur > best) best = cur;
+    prev = k;
+  }
+  return best;
+}
+
+function recentDays(n) {
+  return Array.from({ length: n }, (_, i) => state.history[dateKey(i)] || null);
+}
+
+function averageScore(days) {
+  const scores = [];
+  for (let i = 0; i < days; i++) {
+    const s = dayScore(state.history[dateKey(i)]);
+    if (s !== null) scores.push(s);
+  }
+  if (scores.length === 0) return { avg: null, count: 0 };
+  return { avg: scores.reduce((a, b) => a + b, 0) / scores.length, count: scores.length };
+}
+
+/* ────────── Rendering ────────── */
+
+function renderHeader() {
+  document.getElementById('streak-days').textContent = calcStreak();
+}
+
+function renderToday() {
+  syncTodaySnapshot();
+  const today = state.history[dateKey(0)];
+  const stars = dayStars(today);
+
+  document.getElementById('today-stars').textContent = stars;
+  const dailyTasks = today.tasks.filter(t => t.type === 'daily');
+  const adhocTasks = today.tasks.filter(t => t.type === 'adhoc');
+  const doneCount = today.tasks.filter(t => t.done).length;
+  const subEl = document.getElementById('today-sub');
+  if (today.tasks.length === 0) {
+    subEl.textContent = '還沒設定任務～去「設定」加幾個吧！';
+  } else if (stars === 0) {
+    subEl.textContent = `今天還有 ${today.tasks.length} 個任務等你～`;
+  } else if (doneCount === today.tasks.length) {
+    subEl.textContent = `🎉 全部完成！今天好棒！`;
+  } else {
+    subEl.textContent = `已完成 ${doneCount} / ${today.tasks.length}，繼續加油！`;
+  }
+
+  /* treasure */
+  const total = totalStars();
+  const target = state.treasure.target || 100;
+  const pct = Math.min(100, (total / target) * 100);
+  document.getElementById('treasure-progress').textContent = `${total} / ${target}`;
+  document.getElementById('treasure-bar').style.width = pct + '%';
+  const reward = state.treasure.reward.trim();
+  document.getElementById('treasure-reward-text').textContent = reward || '尚未設定獎勵';
+
+  /* daily summary */
+  const doneDaily = dailyTasks.filter(t => t.done).length;
+  document.getElementById('daily-summary').textContent = dailyTasks.length
+    ? `${doneDaily} / ${dailyTasks.length}` : '—';
+
+  const dailyList = document.getElementById('daily-list');
+  if (dailyTasks.length === 0) {
+    dailyList.innerHTML = '<div class="empty"><span class="big">🌷</span>還沒有每日任務<br><span class="small">去「設定」加幾個吧</span></div>';
+  } else {
+    dailyList.innerHTML = dailyTasks.map(t => taskRow(t)).join('');
+  }
+
+  const adhocList = document.getElementById('adhoc-list');
+  if (adhocTasks.length === 0) {
+    adhocList.innerHTML = '<div class="empty"><span class="big">🌟</span>想加碼做點別的嗎？<br><span class="small">在下方加入吧</span></div>';
+  } else {
+    adhocList.innerHTML = adhocTasks.map(t => taskRow(t, true)).join('');
+  }
+}
+
+function taskRow(t, isAdhoc = false) {
+  const delBtn = isAdhoc ? `<button class="del" data-action="delete-adhoc" data-id="${t.id}">×</button>` : '';
+  return `<div class="task">
+    <div class="check ${t.done ? 'done' : ''}" data-action="toggle" data-id="${t.id}"></div>
+    <span class="name ${t.done ? 'done' : ''}">${escapeHtml(t.name)}</span>
+    <span class="weight">${t.weight}</span>
+    ${delBtn}
+  </div>`;
+}
+
+function renderSettings() {
+  document.getElementById('settings-summary').textContent =
+    state.dailyTasks.length ? `${state.dailyTasks.length} 項` : '—';
+  const list = document.getElementById('settings-list');
+  if (state.dailyTasks.length === 0) {
+    list.innerHTML = '<div class="empty"><span class="big">📝</span>還沒有任務<br><span class="small">在下方新增一個吧</span></div>';
+  } else {
+    list.innerHTML = state.dailyTasks.map(t => `
+      <div class="task">
+        <span class="name">${escapeHtml(t.name)}</span>
+        <span class="weight">${t.weight}</span>
+        <button class="del" data-action="delete-daily" data-id="${t.id}">×</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('treasure-target-input').value = state.treasure.target || '';
+  document.getElementById('treasure-reward-input').value = state.treasure.reward || '';
+}
+
+function renderStats() {
+  document.getElementById('stat-total-stars').innerHTML = `${totalStars()}<span class="unit">顆</span>`;
+  document.getElementById('stat-best-streak').innerHTML = `${calcBestStreak()}<span class="unit">天</span>`;
+
+  const recent7 = recentDays(7);
+  const days7 = recent7.filter(d => d && dayStars(d) > 0).length;
+  const stars7 = recent7.reduce((s, d) => s + dayStars(d), 0);
+  document.getElementById('stat-7d-days').innerHTML = `${days7}<span class="unit">天</span>`;
+  document.getElementById('stat-7d-stars').innerHTML = `${stars7}<span class="unit">顆</span>`;
+
+  /* calendar — last 45 days, oldest first */
+  const cal = document.getElementById('cal-grid');
+  const cells = [];
+  for (let i = 44; i >= 0; i--) {
+    const k = dateKey(i);
+    const day = state.history[k];
+    const stars = dayStars(day);
+    let cls = '';
+    if (stars > 0 && stars <= 2) cls = 'lv1';
+    else if (stars <= 5) cls = 'lv2';
+    else if (stars <= 9) cls = 'lv3';
+    else if (stars > 9) cls = 'lv4';
+    const todayCls = i === 0 ? ' today' : '';
+    cells.push(`<div class="cal-cell ${cls}${todayCls}" title="${k}: ${stars} 顆"></div>`);
+  }
+  cal.innerHTML = cells.join('');
+
+  /* adult section */
+  const s1 = dayScore(state.history[dateKey(0)]);
+  const s7 = averageScore(7);
+  const s30 = averageScore(30);
+  document.getElementById('pct-1d').textContent = s1 === null ? '—' : Math.round(s1) + '%';
+  document.getElementById('pct-7d').textContent = s7.avg === null ? '—' : Math.round(s7.avg) + '%';
+  document.getElementById('pct-30d').textContent = s30.avg === null ? '—' : Math.round(s30.avg) + '%';
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ────────── Burst / confetti effects ────────── */
+
+function burstAt(x, y, colors, count = 14) {
+  const items = colors || ['#ff6fa8', '#a87bff', '#ffc94a', '#5dd6b8', '#6bbfff', '#ff8a6b'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.background = items[i % items.length];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const dist = 60 + Math.random() * 50;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 20;
+    el.style.transition = 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s';
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random() * 540}deg)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 800);
+  }
+}
+
+function celebrateAllDone() {
+  const w = window.innerWidth, h = window.innerHeight;
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => burstAt(Math.random() * w, h * 0.3 + Math.random() * h * 0.4, null, 1), i * 20);
+  }
+}
+
+/* ────────── Actions ────────── */
+
+function addDailyTask() {
+  const nameEl = document.getElementById('new-task-name');
+  const weightEl = document.getElementById('new-task-weight');
+  const name = nameEl.value.trim();
+  const weight = parseInt(weightEl.value, 10);
+  if (!name || !Number.isFinite(weight) || weight < 1) return;
+  state.dailyTasks.push({ id: uid(), name, weight });
+  nameEl.value = '';
+  weightEl.value = '1';
+  saveState();
+  renderSettings();
+}
+
+function addAdhocTask() {
+  const nameEl = document.getElementById('adhoc-name');
+  const weightEl = document.getElementById('adhoc-weight');
+  const name = nameEl.value.trim();
+  const weight = parseInt(weightEl.value, 10);
+  if (!name || !Number.isFinite(weight) || weight < 1) return;
+  syncTodaySnapshot();
+  state.history[dateKey(0)].tasks.push({ id: uid(), name, weight, done: false, type: 'adhoc' });
+  nameEl.value = '';
+  weightEl.value = '1';
+  saveState();
+  renderToday();
+}
+
+function toggleTask(id, evt) {
+  const today = state.history[dateKey(0)];
+  if (!today) return;
+  const task = today.tasks.find(t => t.id === id);
+  if (!task) return;
+  const wasDone = task.done;
+  task.done = !task.done;
+  saveState();
+
+  /* burst when checking */
+  if (!wasDone && evt && evt.target) {
+    const rect = evt.target.getBoundingClientRect();
+    burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  renderToday();
+  renderHeader();
+
+  /* celebrate if all done */
+  if (!wasDone) {
+    const tNow = state.history[dateKey(0)];
+    const all = tNow.tasks.length;
+    const done = tNow.tasks.filter(t => t.done).length;
+    if (all > 0 && done === all) {
+      setTimeout(celebrateAllDone, 200);
+    }
+  }
+}
+
+function deleteAdhoc(id) {
+  const today = state.history[dateKey(0)];
+  if (!today) return;
+  today.tasks = today.tasks.filter(t => !(t.id === id && t.type === 'adhoc'));
+  saveState();
+  renderToday();
+}
+
+function deleteDaily(id) {
+  if (!confirm('刪除這個任務？\n過去的紀錄不會被影響喔。')) return;
+  state.dailyTasks = state.dailyTasks.filter(t => t.id !== id);
+  saveState();
+  renderSettings();
+}
+
+function saveTreasure() {
+  const target = parseInt(document.getElementById('treasure-target-input').value, 10);
+  const reward = document.getElementById('treasure-reward-input').value.trim();
+  if (!Number.isFinite(target) || target < 1) {
+    alert('請輸入有效的目標星星數～');
+    return;
+  }
+  state.treasure = { target, reward };
+  saveState();
+  renderToday();
+  renderSettings();
+}
+
+function editTreasure() {
+  switchView('settings');
+  setTimeout(() => {
+    document.getElementById('treasure-target-input').focus();
+    document.getElementById('treasure-target-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function resetAll() {
+  if (!confirm('清除所有資料？此操作無法復原。')) return;
+  if (!confirm('再次確認：所有任務、星星與歷史紀錄都會被刪除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  renderAll();
+}
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  if (name === 'today') { renderToday(); renderHeader(); }
+  else if (name === 'settings') renderSettings();
+  else if (name === 'stats') renderStats();
+}
+
+function renderAll() {
+  renderHeader();
+  renderToday();
+  renderSettings();
+  renderStats();
+}
+
+/* event delegation */
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+  if (action === 'toggle') toggleTask(target.dataset.id, e);
+  else if (action === 'delete-adhoc') deleteAdhoc(target.dataset.id);
+  else if (action === 'delete-daily') deleteDaily(target.dataset.id);
+});
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+document.getElementById('add-daily-btn').addEventListener('click', addDailyTask);
+document.getElementById('add-adhoc-btn').addEventListener('click', addAdhocTask);
+document.getElementById('reset-btn').addEventListener('click', resetAll);
+document.getElementById('treasure-save-btn').addEventListener('click', saveTreasure);
+document.getElementById('treasure-edit-btn').addEventListener('click', editTreasure);
+
+document.getElementById('adult-toggle').addEventListener('click', () => {
+  document.getElementById('adult-toggle').classList.toggle('open');
+  document.getElementById('adult-section').classList.toggle('open');
+});
+
+document.getElementById('new-task-name').addEventListener('keydown', e => { if (e.key === 'Enter') addDailyTask(); });
+document.getElementById('adhoc-name').addEventListener('keydown', e => { if (e.key === 'Enter') addAdhocTask(); });
+
+renderAll();
+</script>
+</body>
+</html>
